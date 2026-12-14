@@ -102,7 +102,8 @@ finding in later phases depends on knowing what clock produced it.
   Kernel-General event **22** (time-zone change: `OldBias`/`NewBias`,
   minutes, UTC minus local) and the `TimeZoneBias` field of Kernel-General
   event **1** (system-time change, which also names the process — e.g.
-  `SystemSettings.exe` for a manual change); compare with the
+  `SystemSettings.exe` for a manual change; Security event 4616, if
+  auditing was on, records the account as well); compare with the
   `TimeZoneInformation` key's LastWrite. Split the timeline at every
   change, and convert each local-time artifact with the zone in force *when
   it was written*. A zone changed shortly before activity that suggests a
