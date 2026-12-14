@@ -19,6 +19,26 @@ specific build (Phase 4) where a finding is central to the case.
   (`MountedDevices`, `MountPoints2`) and USB device connection history
   (`USBSTOR` / USB enum keys, first/last-connected times, serial numbers),
   and cross-reference serials against `setupapi.dev.log`.
+- To tie a volume serial (e.g. from LNK files) to a physical USB device,
+  use `Microsoft-Windows-Partition%4Diagnostic.evtx` event **1006**: it
+  records model, USB serial, capacity, bytes per sector, partition table
+  and the raw MBR/VBR of each attached disk, so the volume serial and file
+  system can be read from the stored boot sector. Also check SOFTWARE
+  `Windows Portable Devices\Devices` and SYSTEM `DeviceMigration` (volume
+  labels, including from before an OS reinstall). In `MountedDevices` and
+  WPD names, a removable disk's *first* volume is named by the disk's
+  device path, while later volumes use `{disk-GUID}#<byte offset>`.
+- **Wireless networks.** Parse `ProgramData\Microsoft\Wlansvc\Profiles\
+  Interfaces\{adapter GUID}\*.xml` (SSID, security, auto-connect) and map
+  the GUID to the adapter via SOFTWARE `NetworkCards` / SYSTEM `Class\
+  {4d36e972-…}`. SOFTWARE `NetworkList\Profiles` gives first/last
+  connected (local time — convert with the zone in force then) and
+  `Signatures` gives each network's **default-gateway MAC, which is not the
+  BSSID**. BSSIDs, channels and neighbouring networks can survive in
+  Wi-Fi driver ETW traces (e.g. `System32\LogFiles\WMI\
+  WifiDriverIHVSession.etl*`) and in WLAN-AutoConfig events on some
+  builds. Many differently named networks sharing one gateway MAC or
+  consecutive BSSIDs indicates one router renamed (Phase 11).
 
 ## Program-execution evidence
 - Extract Prefetch (`.pf`) files: executable name, run count, first/
@@ -61,6 +81,14 @@ specific build (Phase 4) where a finding is central to the case.
 - Extract Security, System, Application, and (if present) PowerShell
   Operational logs, and record the configured retention/max-size settings
   so gaps can be explained rather than assumed innocuous.
+- Also extract and review the operational channels that commonly decide
+  a case: BitLocker-API and BitLocker Management (protector changes,
+  encryption start, drive letter per volume GUID), Partition/Diagnostic
+  (1006, attached disks), Kernel-General in System (1 time change, 12/13
+  boot/shutdown, 22 time-zone change), WLAN-AutoConfig, Ntfs/Operational,
+  and Service Control Manager 7045 (service installs). Extract the whole
+  `winevt\Logs` folder rather than a chosen few — searching every log for
+  one timestamp is often the fastest way to explain an event.
 - At minimum, review for:
   - successful/failed logons (**4624/4625**) and their logon type
     (interactive, network, RDP, etc.), and the account that performed

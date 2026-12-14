@@ -100,7 +100,19 @@ integrity failure.
 - For E01/EWF images, use `ewfinfo` to pull acquisition metadata
   (examiner, acquisition tool/version, source hash recorded at acquisition
   time, and any reported read errors) and compare its recorded hash
-  against your own.
+  against your own. Record the acquisition date exactly as stored and note
+  that FTK Imager and similar tools write the imaging machine's local
+  clock with no zone.
+- **Activity between last use and acquisition.** Compare the last
+  user activity and last clean shutdown (Windows: System.evtx
+  Kernel-General 13, `ShutdownTime`) with any later boots (Kernel-General
+  12, EventLog 6005) and with the acquisition date. A boot after seizure
+  or after the last user session changes the disk (logs, Prefetch,
+  metadata) and must be reconciled with the chain of custody: flag it in
+  `anomalies.md` and Section 1 of the report. Identify the imaged device
+  itself as well (model, serial, capacity vs image size — Windows
+  `Enum\SCSI`/`Enum\NVME` FriendlyName and Partition/Diagnostic event
+  1006).
 - If the acquisition log/report is available, check it for read
   errors, bad sectors, or incomplete-transfer warnings during imaging, and
   note whether any portion of the source was inaccessible to the original
