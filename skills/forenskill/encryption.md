@@ -20,7 +20,11 @@ after checking — e.g. `file`/`7z l`/`zipinfo` over the exported files)*
   Build a candidate list systematically: every string near words such as
   "password", "pass", "pw", "key", "code", "PIN", from `strings` output,
   slack, unallocated clusters, and document text. Record each candidate with
-  its offset.
+  its offset, and resolve that offset to what owns it before describing
+  where it was found: `blkstat`/`ifind` (or `ffind`) for the cluster, and,
+  if the owner is a container (VHD/VHDX, VMDK, archive), the offset inside
+  the container and the container's own partition map. "Found in
+  unallocated space" is a claim that needs this check.
 - Test each candidate against **each** protected item. Passwords found on the
   evidence are not interchangeable: two containers can have two different
   passwords. A short candidate list drawn from the evidence is not a Phase 16

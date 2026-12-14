@@ -30,6 +30,23 @@
   you otherwise have strong evidence was used). This pattern can indicate
   selective artifact removal rather than the software simply never having
   run.
+- **Staged or planted evidence**, not only removed evidence. Look for
+  artifacts created to tell a false story, especially several appearing
+  together within minutes:
+  - manual clock or time-zone changes (Kernel-General 1 and 22, process
+    `SystemSettings.exe`; Phase 4) shortly before location-suggestive
+    activity;
+  - Wi-Fi networks named for different places but sharing one gateway MAC
+    or consecutive BSSIDs (Phase 7);
+  - photos whose EXIF `DateTimeOriginal` disagrees with the GPS date or the
+    embedded OS version (Phase 14), and FAT/exFAT written times that step
+    forward in file-number order at a steady interval (batch rewriting)
+    while created times show a single copy session;
+  - web searches for a location's name and address made right after the
+    other changes, with no earlier interest in that place.
+  Report each element with its evidence, then the combined assessment with
+  a separate confidence for "each element is as described" and "it was
+  deliberate".
 - For every anti-forensic conclusion, describe the specific evidence
   (specific mismatch, specific log entry, specific tool artifact) in
   `anomalies.md` and in the report — never assert "evidence of

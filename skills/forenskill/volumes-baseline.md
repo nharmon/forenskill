@@ -97,6 +97,18 @@ finding in later phases depends on knowing what clock produced it.
   `/etc/timezone` or the `/etc/localtime` symlink target) and record it
   explicitly in `methodology.md`. Every timestamp you cite elsewhere is
   understood relative to this, and to UTC.
+- **The current setting is not the history.** Establish when the zone was
+  set and what it was before. On Windows, search System.evtx for
+  Kernel-General event **22** (time-zone change: `OldBias`/`NewBias`,
+  minutes, UTC minus local) and the `TimeZoneBias` field of Kernel-General
+  event **1** (system-time change, which also names the process — e.g.
+  `SystemSettings.exe` for a manual change; Security event 4616, if
+  auditing was on, records the account as well); compare with the
+  `TimeZoneInformation` key's LastWrite. Split the timeline at every
+  change, and convert each local-time artifact with the zone in force *when
+  it was written*. A zone changed shortly before activity that suggests a
+  location is itself a finding (Phase 11). Never cite one volume label or
+  file name as "corroborating" the zone.
 - Where possible, sanity-check the system clock against an independent
   time anchor (a file with a known-correct creation time, a network log
   with server-side timestamps, metadata embedded by a third-party service)
@@ -127,6 +139,10 @@ finding in later phases depends on knowing what clock produced it.
   - Other zone-less sources: ZIP/DOS timestamps, some `.lnk`/INFO2 fields,
     EXIF `DateTimeOriginal` without an offset tag. List them as "zone
     unknown" rather than guessing.
+- Record installed applications (name, version, install date where
+  available) relevant to the case. This supports later artifact
+  interpretation and can itself be evidentiary (e.g. presence of
+  encryption, wiping, or remote-access software).
 
 ### Volumes with no operating system (data-only media)
 
@@ -148,7 +164,3 @@ what is available instead:
   above), not from a system setting.
 - **Device identifiers:** volume serial/GUIDs, and any portable-device
   artifacts on the volume (Phase 7 does not apply, but note them).
-- Record installed applications (name, version, install date where
-  available) relevant to the case. This supports later artifact
-  interpretation and can itself be evidentiary (e.g. presence of
-  encryption, wiping, or remote-access software).

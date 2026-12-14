@@ -52,7 +52,7 @@ def poly(pts, color=LINE, lw=2.0, dashed=False, head_last=True):
 # ---------- title ----------
 ax.text(W / 2, 157.6, "forenskill — Forensic Disk Image Analysis: Phase Flow", ha="center",
         fontsize=24, fontweight="bold", color=INK)
-ax.text(W / 2, 152.6, "Phases run in numeric order 0 → 19. Each phase is a file the skill reads only when it reaches it.",
+ax.text(W / 2, 152.6, "Phases run in numeric order 0 → 19, except that Phases 12–15 loop. Each phase is a file the skill reads only when it reaches it.",
         ha="center", fontsize=12.5, color=LINE)
 
 # ---------- rows ----------
@@ -120,7 +120,7 @@ place("p10", 2, 4, 2, "Phase 10", "Virtual machine &\ncontainer evidence", dashe
 place("p11", 3, 4, 2, "Phase 11", "Anti-forensics\nindicators")
 
 # Row 4
-place("p12", 0, 5, 3, "Phase 12", "Encrypted / protected\nvolumes", dashed=True)
+place("p12", 0, 5, 3, "Phase 12", "Encrypted / protected\nvolumes, files, archives", dashed=True)
 place("p13", 1, 5, 3, "Phase 13", "Document & image\ncontent analysis")
 place("p14", 2, 5, 3, "Phase 14", "Photo EXIF / GPS\ngeolocation", dashed=True)
 place("p15", 3, 5, 3, "Phase 15", "Unallocated-space\ncarving")
@@ -181,6 +181,16 @@ poly([(c12[0] + 8, c12[2]), (c12[0] + 8, yb), (c16[0] - 8, yb), (c16[0] - 8, c16
 ax.text((c12[0] + c16[0]) / 2, yb + 1.9, "key not found in image / memory  →  cracking fallback (needs the user's go-ahead first)",
         ha="center", va="center", fontsize=10.5, color=RED_E, fontweight="bold",
         bbox=dict(fc=PAL["content"][0], ec="none", pad=1.5), zorder=5)
+
+# ---------- Phases 12-15 loop (recovered items re-enter 12-14) ----------
+c15 = centers["p15"]
+yl = c12[1] + 3.6
+poly([(c15[0], c15[1]), (c15[0], yl), (c12[0] + 8, yl), (c12[0] + 8, c12[1])],
+     color="#b7791f", dashed=True)
+ax.text((c12[0] + c15[0]) / 2 + 4, yl + 1.9,
+        "anything recovered later (carved, decrypted, found in slack) re-enters Phases 12–14",
+        ha="center", va="center", fontsize=10, color="#b7791f", fontweight="bold",
+        bbox=dict(fc=PAL["content"][0], ec="none", pad=1.2), zorder=5)
 
 # ---------- decrypted-volume loop (left margin) ----------
 lx = 20.6

@@ -63,8 +63,11 @@ Any script or one-off parser that produces a number, offset, or timestamp
 you report must be saved in `case_<id>/scripts/` before it is used, with the
 interpreter version and the script's hash logged in `methodology.md`, and
 described in the report as unvalidated unless it has been tested against a
-known-good tool. Hand-written parsers are a last resort — prefer Sleuth Kit
-primitives (`blkls`, `blkstat`, `ifind`, `icat -s`) where they cover the need.
+known-good tool. This applies equally to follow-up sessions and to one-off
+inline code: a session scratch or temp directory is not `scripts/` — it can
+be wiped, and nothing there is hashed or logged. Hand-written parsers are a
+last resort — prefer Sleuth Kit primitives (`blkls`, `blkstat`, `ifind`,
+`icat -s`) where they cover the need.
 
 ---
 
@@ -93,7 +96,13 @@ primitives (`blkls`, `blkstat`, `ifind`, `icat -s`) where they cover the need.
 6. **Don't guess at findings.** If something is ambiguous, inconclusive,
    or you're not sure a signature hit is a real file, say so explicitly
    rather than asserting a clean conclusion. Mark phase items N/A
-   explicitly rather than skipping them silently.
+   explicitly rather than skipping them silently. **Negative findings
+   need a stated scope:** "not found", "erased", "no match", "not
+   decrypted" and "never used" must name what was searched and how
+   ("no Firefox profile in `Users\*\AppData\Roaming\Mozilla` or any
+   portable-app folder, per `fls -r`"), never stand alone. An
+   unsupported negative is the easiest way for a report to end up wrong,
+   and a later lead that contradicts one means re-testing it.
 7. **Stop and ask the user (don't just proceed) when:**
    - A hash mismatch or acquisition error is found (Phase 1).
    - The legal scope of the examination is unclear or a finding appears
@@ -218,3 +227,25 @@ Read the file for each phase when you reach it.
 | 17–19 | Cross-correlation & timeline; exhibit tracking; report generation | [correlation-report.md](correlation-report.md), `template.txt` (read in full at Phase 19) |
 | — | Quick command reference | [reference/commands.md](reference/commands.md) |
 | — | Standards and sources the procedure is drawn from | [reference/sources.md](reference/sources.md) |
+
+## Follow-up Questions After the Report
+
+Examiners often come back with specific questions, or a review, after the
+report is written. Treat that session as part of the examination:
+
+- Re-read this file, `conventions.md`, and `notes/` first (as after a
+  compaction), and answer from the evidence, not from the report: the
+  report may be the thing that is wrong.
+- Log each answer's source (file, record, offset) in `notes/methodology.md`
+  and new dated events in `timeline.md`; export and hash any newly used
+  artifact into `extracted/` and the manifest, as in any phase.
+- When an answer contradicts the report, say so plainly, then search the
+  report for every passage that depends on the old statement (section
+  text, timeline, conclusions, exhibit list) — a correction made in one
+  section and missed in another leaves the report contradicting itself.
+- Edit the report only at the user's direction: keep a read-only
+  pre-revision copy, mark changes in place ("[Corrected <date>]"), and add
+  a dated revision block to the limitations section.
+- Commands handed to the user to run must work as given: test them in the
+  same form (user vs root, FUSE mounts, a `grep` that might match more than
+  one inode), and prefer a single explicit inode or path.

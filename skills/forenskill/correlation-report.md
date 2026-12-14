@@ -44,7 +44,14 @@
   given prominent placement — this is usually the single most important
   output of the examination and should not be buried in narrative.
 - Confirm every timestamp states or implies its time zone/UTC offset
-  (Phase 4) and that conversions were applied consistently.
+  (Phase 4) and that conversions were applied consistently — including
+  across any time-zone change found in Phase 4.
+- List every negative statement in the draft ("not found", "erased",
+  "none", "not decrypted", "never used") and confirm each names its search
+  scope and is not contradicted by anything in `notes/` (Hard Rule 6).
+- Confirm every browser, account and device with evidence of use has a
+  corresponding examined artifact (profile, hive, log), or a stated reason
+  why not.
 - Recommend that a second examiner (technical/peer reviewer) check key
   findings and methodology before the report is relied on — independent
   review is standard practice for reducing single-examiner error and
