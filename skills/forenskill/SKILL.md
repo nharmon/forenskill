@@ -65,8 +65,9 @@ interpreter version and the script's hash logged in `methodology.md`, and
 described in the report as unvalidated unless it has been tested against a
 known-good tool. This applies equally to follow-up sessions and to one-off
 inline code: a session scratch or temp directory is not `scripts/` — it can
-be wiped, and nothing there is hashed or logged. Hand-written parsers are a last resort — prefer Sleuth Kit
-primitives (`blkls`, `blkstat`, `ifind`, `icat -s`) where they cover the need.
+be wiped, and nothing there is hashed or logged. Hand-written parsers are a
+last resort — prefer Sleuth Kit primitives (`blkls`, `blkstat`, `ifind`,
+`icat -s`) where they cover the need.
 
 ---
 
@@ -98,7 +99,7 @@ primitives (`blkls`, `blkstat`, `ifind`, `icat -s`) where they cover the need.
    explicitly rather than skipping them silently. **Negative findings
    need a stated scope:** "not found", "erased", "no match", "not
    decrypted" and "never used" must name what was searched and how
-   ("no Firefox profile in Users\*\AppData\Roaming\Mozilla or any
+   ("no Firefox profile in `Users\*\AppData\Roaming\Mozilla` or any
    portable-app folder, per `fls -r`"), never stand alone. An
    unsupported negative is the easiest way for a report to end up wrong,
    and a later lead that contradicts one means re-testing it.

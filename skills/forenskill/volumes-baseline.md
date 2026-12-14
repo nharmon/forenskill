@@ -138,6 +138,10 @@ finding in later phases depends on knowing what clock produced it.
   - Other zone-less sources: ZIP/DOS timestamps, some `.lnk`/INFO2 fields,
     EXIF `DateTimeOriginal` without an offset tag. List them as "zone
     unknown" rather than guessing.
+- Record installed applications (name, version, install date where
+  available) relevant to the case. This supports later artifact
+  interpretation and can itself be evidentiary (e.g. presence of
+  encryption, wiping, or remote-access software).
 
 ### Volumes with no operating system (data-only media)
 
@@ -159,7 +163,3 @@ what is available instead:
   above), not from a system setting.
 - **Device identifiers:** volume serial/GUIDs, and any portable-device
   artifacts on the volume (Phase 7 does not apply, but note them).
-- Record installed applications (name, version, install date where
-  available) relevant to the case. This supports later artifact
-  interpretation and can itself be evidentiary (e.g. presence of
-  encryption, wiping, or remote-access software).
