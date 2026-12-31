@@ -13,7 +13,7 @@
   write-protected media rather than back onto the subject disk.
 - Hash the memory image like any other evidence (Phase 1 process,
   [intake-integrity.md](intake-integrity.md)) before analysis.
-- With `volatility3`/`vol.py` (or equivalent), extract at minimum: the
+- With `vol`/`vol.py` (or equivalent), extract at minimum: the
   running process list (including parent/child relationships and any
   processes not matching an on-disk executable), active network
   connections, loaded modules/DLLs, and command-line arguments of running

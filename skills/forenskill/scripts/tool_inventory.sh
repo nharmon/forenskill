@@ -21,7 +21,7 @@ for t in mmls fsstat fls icat istat tsk_recover blkls blkstat ifind img_stat \
          7z unzip zipinfo pdftotext pdfinfo xxd strings \
          regripper hivexml sqlite3 \
          log2timeline.py psort.py \
-         volatility3 vol.py vol3 \
+         vol vol.py vol3 \
          john hashcat \
          md5sum sha1sum sha256sum; do
   printf '%-16s ' "$t"

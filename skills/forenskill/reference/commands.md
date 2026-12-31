@@ -23,7 +23,7 @@ See [../volumes-baseline.md](../volumes-baseline.md).
 | Embedded-file scan | binwalk | `binwalk --dd='.*' image.dd` |
 | Registry parsing | RegRipper/hivex | `regripper -r SYSTEM -p system` |
 | SQLite artifact DBs | sqlite3 | `sqlite3 History "select * from urls;"` |
-| Memory analysis | Volatility 3 | `vol.py -f mem.raw windows.pslist` |
+| Memory analysis | Volatility 3 | `vol -f mem.raw windows.pslist` |
 | Super-timeline | Plaso | `log2timeline.py out.plaso image.dd` |
 | PDF text / metadata | poppler | `pdftotext file.pdf -`; `pdfinfo file.pdf` |
 | Zip protection / test password | unzip | `zipinfo -v f.zip`; `unzip -tP '<pw>' f.zip` |
