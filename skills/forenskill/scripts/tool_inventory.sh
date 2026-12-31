@@ -21,9 +21,21 @@ for t in mmls fsstat fls icat istat tsk_recover blkls blkstat ifind img_stat \
          7z unzip zipinfo pdftotext pdfinfo xxd strings \
          regripper hivexml sqlite3 \
          log2timeline.py psort.py \
-         vol vol.py vol3 \
          john hashcat \
          md5sum sha1sum sha256sum; do
   printf '%-16s ' "$t"
   if command -v "$t" >/dev/null 2>&1; then tool_version "$t"; else echo "NOT FOUND"; fi
 done
+
+# Volatility goes by different command names depending on how it was
+# installed, so report the first one found rather than one line per name.
+vol_cmd=""
+for t in vol vol3 vol.py; do
+  if command -v "$t" >/dev/null 2>&1; then vol_cmd="$t"; break; fi
+done
+printf '%-16s ' volatility
+if [ -n "$vol_cmd" ]; then
+  printf '%s: ' "$vol_cmd"; tool_version "$vol_cmd"
+else
+  echo "NOT FOUND"
+fi
